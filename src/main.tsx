@@ -6,7 +6,10 @@ import '@app/styles/index.scss';
 async function enableMocking() {
   if (import.meta.env.DEV) {
     const { worker } = await import('@shared/mocks/browser');
-    await worker.start({ onUnhandledRequest: 'bypass' });
+    await worker.start({
+      onUnhandledRequest: 'bypass',
+      quiet: true
+    });
   }
 }
 
