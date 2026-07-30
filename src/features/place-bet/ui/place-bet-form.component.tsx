@@ -4,8 +4,10 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { ArrowRight, BadgeRussianRuble, Info } from 'lucide-react';
+import styles from './place-bet-form.module.scss';
 import { ApiError } from '@shared/api/api-client';
 import { formatMoney } from '@shared/lib/format';
+import { classNames } from '@shared/lib/class-names';
 import { useUiStore } from '@shared/model/ui-store';
 import { createBet } from '@entities/auction/api/auction.api';
 import { auctionKeys } from '@entities/auction/api/auction.queries';
@@ -88,7 +90,7 @@ export function PlaceBetForm({ auction, auctionUuid }: PlaceBetFormProps) {
 
   if (!auction.trading.can_set_bet) {
     return (
-      <div className="bet-unavailable">
+      <div className={styles['bet-unavailable']}>
         <Info size={22} />
         <div>
           <strong>Приём ставок закрыт</strong>
@@ -100,11 +102,11 @@ export function PlaceBetForm({ auction, auctionUuid }: PlaceBetFormProps) {
 
   return (
     <form
-      className="bet-form"
+      className={styles['bet-form']}
       noValidate
       onSubmit={handleSubmit((values) => mutation.mutate(values))}
     >
-      <label className="bet-input">
+      <label className={styles['bet-input']}>
         <span>Ваша цена с НДС</span>
         <div>
           <input
@@ -118,10 +120,10 @@ export function PlaceBetForm({ auction, auctionUuid }: PlaceBetFormProps) {
           />
           <BadgeRussianRuble size={22} />
         </div>
-        {errors.price ? <small className="field-error">{errors.price.message}</small> : null}
+        {errors.price ? <small className={styles['field-error']}>{errors.price.message}</small> : null}
       </label>
 
-      <div className="bet-hint">
+      <div className={styles['bet-hint']}>
         <Info size={18} />
         <p>
           Доступная цена — <strong>{formatMoney(limits.available)}</strong>.
@@ -129,21 +131,21 @@ export function PlaceBetForm({ auction, auctionUuid }: PlaceBetFormProps) {
         </p>
       </div>
 
-      <div className="bet-limits">
+      <div className={styles['bet-limits']}>
         <div><span>Минимум</span><strong>{formatMoney(limits.min)}</strong></div>
         <div><span>Максимум</span><strong>{formatMoney(limits.max)}</strong></div>
         <div><span>Текущая</span><strong>{formatMoney(limits.current)}</strong></div>
       </div>
 
       <button
-        className="button button--accent button--full button--large"
+        className={classNames(styles, 'button', 'button--accent', 'button--full', 'button--large')}
         disabled={mutation.isPending}
         type="submit"
       >
         {mutation.isPending ? 'Отправляем ставку…' : 'Подтвердить ставку'}
         {!mutation.isPending ? <ArrowRight size={18} /> : null}
       </button>
-      <p className="form-disclaimer">
+      <p className={styles['form-disclaimer']}>
         Нажимая кнопку, вы подтверждаете готовность выполнить перевозку на
         условиях аукциона.
       </p>

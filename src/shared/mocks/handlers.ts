@@ -5,10 +5,20 @@ import type {
   SetBetRequest,
   ValidationProblem
 } from '@shared/api/types';
-import { auctionStatusCodeMap } from '@entities/auction/model/auction-dictionaries';
 import { auctionBets, auctionDetails, auctionItems } from './database';
 
 const API = '/api/v1';
+const auctionStatusCodeMap = {
+  Planning: 1,
+  Auction: 2,
+  DeterminateWinner: 3,
+  WaitDeal: 4,
+  InProgress: 5,
+  Finished: 6,
+  Stopped: 7,
+  Canceled: 8,
+  Unknown: 0
+} as const;
 
 function validationProblem(
   message: string,
@@ -341,7 +351,7 @@ export const handlers = [
       price_no_vat: Number((price / 1.22).toFixed(2)),
       organization_id: 14,
       organization_inn: '9616244307',
-      organization_name: 'ООО ТрансЛогистика',
+      organization_name: 'ООО «Транс Логистика»',
       transporter_comment: null,
       is_rejected: false,
       is_counter: false,

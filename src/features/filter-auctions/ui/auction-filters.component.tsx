@@ -1,5 +1,7 @@
 import { X } from 'lucide-react';
+import styles from './auction-filters.module.scss';
 import {
+  auctionStatusCodeMap,
   auctionStatusLabels,
   auctionTypeLabels,
   cities,
@@ -8,6 +10,7 @@ import {
 import {
   parseAuctionSearch
 } from '../model/auction-search';
+import { classNames } from '@shared/lib/class-names';
 import type { AuctionFiltersProps } from './auction-filters.types';
 
 function optionalValue(formData: FormData, name: string) {
@@ -47,20 +50,27 @@ export function AuctionFilters({
   return (
     <>
       <button
-        className={`filter-overlay ${isOpen ? 'filter-overlay--visible' : ''}`}
+        className={classNames(styles, 'filter-overlay', isOpen && 'filter-overlay--visible')}
         type="button"
         aria-label="Закрыть фильтры"
         tabIndex={isOpen ? 0 : -1}
         onClick={onClose}
       />
-      <aside className={`filters-panel ${isOpen ? 'filters-panel--open' : ''}`}>
-        <div className="filters-panel__header">
+      <aside
+        aria-hidden={!isOpen}
+        aria-labelledby="auction-filters-title"
+        aria-modal="true"
+        className={classNames(styles, 'filters-panel', isOpen && 'filters-panel--open')}
+        inert={!isOpen}
+        role="dialog"
+      >
+        <div className={styles['filters-panel__header']}>
           <div>
-            <span className="eyebrow">Параметры выдачи</span>
-            <h2>Фильтры</h2>
+            <span className={styles.eyebrow}>Параметры выдачи</span>
+            <h2 id="auction-filters-title">Фильтры</h2>
           </div>
           <button
-            className="icon-button filters-panel__close"
+            className={classNames(styles, 'icon-button', 'filters-panel__close')}
             type="button"
             aria-label="Закрыть фильтры"
             onClick={onClose}
@@ -69,8 +79,8 @@ export function AuctionFilters({
           </button>
         </div>
 
-        <form className="filters-form" key={JSON.stringify(search)} onSubmit={handleSubmit}>
-          <label className="field field--wide">
+        <form className={styles['filters-form']} key={JSON.stringify(search)} onSubmit={handleSubmit}>
+          <label className={classNames(styles, 'field', 'field--wide')}>
             <span>Номер заявки</span>
             <input
               defaultValue={search.cargo_num ?? ''}
@@ -79,7 +89,7 @@ export function AuctionFilters({
             />
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Мой статус</span>
             <select defaultValue={search.status ?? ''} name="status">
               <option value="">Все статусы</option>
@@ -91,21 +101,24 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Статус аукциона</span>
             <select defaultValue={search.statuses ?? ''} name="statuses">
               <option value="">Все статусы</option>
               {Object.entries(auctionStatusLabels)
                 .filter(([value]) => value !== 'Unknown')
-                .map(([value, label], index) => (
-                  <option key={value} value={index + 1}>
+                .map(([value, label]) => (
+                  <option
+                    key={value}
+                    value={auctionStatusCodeMap[value as keyof typeof auctionStatusCodeMap]}
+                  >
                     {label}
                   </option>
                 ))}
             </select>
           </label>
 
-          <label className="field field--wide">
+          <label className={classNames(styles, 'field', 'field--wide')}>
             <span>Тип аукциона</span>
             <select defaultValue={search.auc_type ?? ''} name="auc_type">
               <option value="">Все типы</option>
@@ -119,7 +132,7 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Откуда</span>
             <select defaultValue={search.load_city ?? ''} name="load_city">
               <option value="">Любой город</option>
@@ -129,7 +142,7 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Куда</span>
             <select defaultValue={search.unload_city ?? ''} name="unload_city">
               <option value="">Любой город</option>
@@ -139,7 +152,7 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Погрузка от</span>
             <input
               defaultValue={search.load_date_from ?? ''}
@@ -148,7 +161,7 @@ export function AuctionFilters({
             />
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Погрузка до</span>
             <input
               defaultValue={search.load_date_to ?? ''}
@@ -157,7 +170,7 @@ export function AuctionFilters({
             />
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Цена от, ₽</span>
             <input
               defaultValue={search.current_price_from ?? ''}
@@ -168,7 +181,7 @@ export function AuctionFilters({
             />
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Цена до, ₽</span>
             <input
               defaultValue={search.current_price_to ?? ''}
@@ -179,7 +192,7 @@ export function AuctionFilters({
             />
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Доступность</span>
             <select defaultValue={search.is_available ?? ''} name="is_available">
               <option value="">Все аукционы</option>
@@ -188,7 +201,7 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <label className="field">
+          <label className={styles.field}>
             <span>Участие</span>
             <select defaultValue={search.is_bidder ?? ''} name="is_bidder">
               <option value="">Любое</option>
@@ -197,11 +210,11 @@ export function AuctionFilters({
             </select>
           </label>
 
-          <div className="filters-form__actions">
-            <button className="button button--ghost" type="button" onClick={onReset}>
+          <div className={styles['filters-form__actions']}>
+            <button className={classNames(styles, 'button', 'button--ghost')} type="button" onClick={onReset}>
               Сбросить
             </button>
-            <button className="button button--primary" type="submit">
+            <button className={classNames(styles, 'button', 'button--primary')} type="submit">
               Показать
             </button>
           </div>

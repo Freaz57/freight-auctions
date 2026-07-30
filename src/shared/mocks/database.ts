@@ -523,8 +523,8 @@ function makeDetail(seed: SeedAuction, index: number): AuctionDetail {
         id: 14,
         inn: '9616244307',
         is_main: true,
-        name: 'ООО ТрансЛогистика',
-        full_name: 'Общество с ограниченной ответственностью ТрансЛогистика',
+        name: 'ООО «Транс Логистика»',
+        full_name: 'Общество с ограниченной ответственностью «Транс Логистика»',
         site: null,
         subscriber_id: 13,
         subscriber_code: '54321',
@@ -559,7 +559,7 @@ function makeBets(seed: SeedAuction, index: number): BetItem[] {
       organization_inn: betIndex === 0 && seed.hasBet ? '9616244307' : `77030000${betIndex}`,
       organization_name:
         betIndex === 0 && seed.hasBet
-          ? 'ООО ТрансЛогистика'
+          ? 'ООО «Транс Логистика»'
           : `Перевозчик ${betIndex + 1}`,
       transporter_comment: null,
       is_rejected: betIndex === count - 1 && index === 4,

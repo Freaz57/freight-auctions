@@ -1,0 +1,200 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #68766f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.back-link {
+  margin-bottom: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #69736e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 28px rgba(35, 48, 42, 0.035);
+}
+
+.detail-loading {
+  min-height: 380px;
+}
+
+.bet-page {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.bet-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+}
+
+.bet-page__main {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.bet-page__main h1 {
+  margin: 7px 0 8px;
+  font-size: 34px;
+  letter-spacing: -0.045em;
+}
+
+.bet-page__lead {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bet-context-card {
+  padding: 18px;
+  border-radius: 16px;
+  color: white;
+  background: var(--forest);
+}
+
+.bet-context-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.bet-context-card__header > div:last-child {
+  text-align: right;
+}
+
+.bet-context-card__header span,
+.bet-context-card__header strong {
+  display: block;
+}
+
+.bet-context-card__header span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 9px;
+}
+
+.bet-context-card__header strong {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.compact-route {
+  margin: 18px 0 12px;
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 1fr 30px 1fr;
+  align-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.compact-route > svg {
+  width: 16px;
+  color: var(--lime);
+}
+
+.compact-route div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.compact-route div:last-child {
+  justify-content: flex-end;
+}
+
+.compact-route div svg {
+  width: 14px;
+  color: var(--lime);
+}
+
+.compact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 9px;
+}
+
+.compact-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.compact-details svg {
+  width: 13px;
+}
+
+.bet-security-card {
+  padding: 24px;
+  position: sticky;
+  top: 95px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+}
+
+.bet-security-card > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  border-radius: 14px;
+  background: var(--forest-light);
+}
+
+.bet-security-card h2 {
+  margin: 16px 0 11px;
+  font-size: 16px;
+}
+
+.bet-security-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .detail-card {
+  padding: 20px;
+  }
+  
+  .bet-page__layout {
+  grid-template-columns: 1fr;
+  }
+  
+  .bet-page__main {
+  padding: 23px 18px;
+  }
+  
+  .bet-security-card {
+  position: static;
+  }
+  
+  .compact-route {
+  grid-template-columns: 1fr 20px 1fr;
+  }
+}

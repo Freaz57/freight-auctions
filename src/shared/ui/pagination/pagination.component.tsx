@@ -1,11 +1,12 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PaginationProps } from './pagination.types';
+import styles from './pagination.module.scss';
 
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   return (
-    <nav className="pagination" aria-label="Пагинация">
+    <nav className={styles.pagination} aria-label="Пагинация">
       <button
         type="button"
         aria-label="Предыдущая страница"
@@ -17,7 +18,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
       {Array.from({ length: totalPages }, (_, index) => index + 1).map(
         (pageNumber) => (
           <button
-            className={pageNumber === page ? 'pagination__active' : ''}
+            className={pageNumber === page ? styles.pagination__active : undefined}
             type="button"
             aria-current={pageNumber === page ? 'page' : undefined}
             key={pageNumber}

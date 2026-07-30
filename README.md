@@ -50,6 +50,11 @@ OpenAPI-файл хранится в `openapi/openapi.auctions.v0.json`. `openap
 
 TanStack Query владеет server state. Zustand используется точечно для client UI-state: мобильная панель фильтров и очередь toast-уведомлений. Фильтры проходят Zod-валидацию и синхронизированы с URL.
 
+OpenAPI списка не содержит `trading.price.step`, хотя шаг требуется показывать
+в карточке по условиям задания. Поэтому карточка получает шаг типизированным
+detail-запросом. TanStack Query объединяет одинаковые запросы и сохраняет detail
+в кэше, который повторно используется при переходе на страницу аукциона.
+
 ## Stateful MSW
 
 MSW перехватывает все четыре операции из схемы:
@@ -75,6 +80,7 @@ MSW перехватывает все четыре операции из схе�
 - безопасный parsing некорректных search params;
 - преобразование URL-фильтров в `AuctionListRequest`;
 - ViewModel карточки при полных и частичных DTO;
+- явный признак собственной ставки и шаг ставки в карточке списка;
 - min/max/step/positive validation ставки;
 - invalidation `list/detail/bets` после mutation;
 - skeleton, empty, error, hidden-history и disabled states;

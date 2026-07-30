@@ -1,6 +1,8 @@
 import { CircleCheck, CircleX, Info, X } from 'lucide-react';
+import { classNames } from '@shared/lib/class-names';
 import { useUiStore } from '@shared/model/ui-store';
 import type { ToastTone } from '@shared/model/ui.types';
+import styles from './toast-viewport.module.scss';
 
 const icons: Record<ToastTone, typeof CircleCheck> = {
   success: CircleCheck,
@@ -13,11 +15,11 @@ export function ToastViewport() {
   const dismiss = useUiStore((state) => state.dismissToast);
 
   return (
-    <div className="toast-viewport" aria-live="polite" aria-atomic="false">
+    <div className={styles['toast-viewport']} aria-live="polite" aria-atomic="false">
       {toasts.map((toast) => {
         const Icon = icons[toast.tone];
         return (
-          <article className={`toast toast--${toast.tone}`} key={toast.id}>
+          <article className={classNames(styles, 'toast', `toast--${toast.tone}`)} key={toast.id}>
             <Icon size={20} aria-hidden="true" />
             <div>
               <strong>{toast.title}</strong>

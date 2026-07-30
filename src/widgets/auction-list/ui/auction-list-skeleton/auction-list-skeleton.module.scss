@@ -1,0 +1,89 @@
+.auction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auction-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgba(35, 48, 42, 0.035);
+  transition:
+  transform 180ms ease,
+  box-shadow 180ms ease,
+  border-color 180ms ease;
+}
+
+.auction-card:hover {
+  transform: translateY(-2px);
+  border-color: #c9d2ca;
+  box-shadow: var(--shadow);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #edf0ec;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.auction-card--skeleton {
+  min-height: 355px;
+}
+
+.skeleton--label {
+  width: 36%;
+  height: 10px;
+}
+
+.skeleton--title {
+  width: 58%;
+  height: 28px;
+  margin-top: 13px;
+}
+
+.skeleton--route {
+  width: 100%;
+  height: 96px;
+  margin-top: 36px;
+}
+
+.skeleton--details {
+  width: 100%;
+  height: 54px;
+  margin-top: 15px;
+}
+
+.skeleton--footer {
+  width: 100%;
+  height: 42px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1180px) {
+  .auction-grid {
+  grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .auction-card {
+  padding: 17px;
+  }
+}

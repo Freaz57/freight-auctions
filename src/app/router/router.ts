@@ -24,7 +24,7 @@ export const auctionListRoute = createRoute({
   component: AuctionListPage
 });
 
-export const auctionDetailRoute = createRoute({
+const auctionDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/auctions/$auctionUuid',
   loader: ({ context, params }) =>
@@ -34,7 +34,7 @@ export const auctionDetailRoute = createRoute({
   component: AuctionDetailPage
 });
 
-export const placeBetRoute = createRoute({
+const placeBetRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/auctions/$auctionUuid/bet',
   loader: ({ context, params }) =>

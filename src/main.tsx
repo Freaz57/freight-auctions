@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from '@app/app.component';
-import '@app/styles/index.css';
+import '@app/styles/index.scss';
 
 async function enableMocking() {
   if (import.meta.env.DEV) {

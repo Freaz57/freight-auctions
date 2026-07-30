@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Ban, Crown, EyeOff, History, Trophy, Users } from 'lucide-react';
 import { auctionBetsQueryOptions } from '@entities/auction/api/auction.queries';
 import { formatDate, formatMoney } from '@shared/lib/format';
+import { classNames } from '@shared/lib/class-names';
+import styles from './bets-panel.module.scss';
 import type { BetsPanelProps } from './bets-panel.types';
 
 export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
@@ -12,15 +14,15 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
 
   if (hidden) {
     return (
-      <section className="detail-card bets-section" id="bets">
-        <div className="section-heading">
-          <span className="section-heading__icon"><EyeOff size={20} /></span>
+      <section className={styles['detail-card']} id="bets">
+        <div className={styles['section-heading']}>
+          <span className={styles['section-heading__icon']}><EyeOff size={20} /></span>
           <div>
-            <span className="eyebrow">Ограничение организатора</span>
+            <span className={styles.eyebrow}>Ограничение организатора</span>
             <h2>История ставок скрыта</h2>
           </div>
         </div>
-        <div className="inline-notice">
+        <div className={styles['inline-notice']}>
           Участники и цены станут доступны, когда организатор откроет историю.
         </div>
       </section>
@@ -29,18 +31,18 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
 
   if (query.isPending) {
     return (
-      <section className="detail-card bets-section" id="bets" aria-busy="true">
-        <div className="skeleton skeleton--title" />
-        <div className="skeleton skeleton--details" />
+      <section className={styles['detail-card']} id="bets" aria-busy="true">
+        <div className={classNames(styles, 'skeleton', 'skeleton--title')} />
+        <div className={classNames(styles, 'skeleton', 'skeleton--details')} />
       </section>
     );
   }
 
   if (query.isError) {
     return (
-      <section className="detail-card bets-section" id="bets">
+      <section className={styles['detail-card']} id="bets">
         <h2>История ставок</h2>
-        <div className="inline-notice inline-notice--error">
+        <div className={classNames(styles, 'inline-notice', 'inline-notice--error')}>
           Не удалось загрузить ставки.
           <button type="button" onClick={() => void query.refetch()}>
             Повторить
@@ -56,16 +58,16 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
   ).size;
 
   return (
-    <section className="detail-card bets-section" id="bets">
-      <div className="section-heading section-heading--split">
-        <div className="section-heading__main">
-          <span className="section-heading__icon"><History size={20} /></span>
+    <section className={styles['detail-card']} id="bets">
+      <div className={classNames(styles, 'section-heading', 'section-heading--split')}>
+        <div className={styles['section-heading__main']}>
+          <span className={styles['section-heading__icon']}><History size={20} /></span>
           <div>
-            <span className="eyebrow">Ход торгов</span>
+            <span className={styles.eyebrow}>Ход торгов</span>
             <h2>История ставок</h2>
           </div>
         </div>
-        <div className="participant-count">
+        <div className={styles['participant-count']}>
           <Users size={17} />
           <strong>{participantCount}</strong>
           <span>участника</span>
@@ -73,14 +75,14 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
       </div>
 
       {bets.length === 0 ? (
-        <div className="bets-empty">
+        <div className={styles['bets-empty']}>
           <History size={25} />
           <strong>Ставок пока нет</strong>
           <span>Вы можете стать первым участником аукциона.</span>
         </div>
       ) : (
-        <div className="bets-table">
-          <div className="bets-table__head">
+        <div>
+          <div className={styles['bets-table__head']}>
             <span>Перевозчик</span>
             <span>Цена</span>
             <span>Место</span>
@@ -88,11 +90,11 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
           </div>
           {bets.map((bet) => (
             <article
-              className={`bet-row ${bet.is_rejected ? 'bet-row--canceled' : ''}`}
+              className={classNames(styles, 'bet-row', bet.is_rejected && 'bet-row--canceled')}
               key={bet.id}
             >
-              <div className="bet-carrier">
-                <span className="bet-carrier__avatar">
+              <div className={styles['bet-carrier']}>
+                <span className={styles['bet-carrier__avatar']}>
                   {(bet.organization_name || 'П').slice(0, 1)}
                 </span>
                 <div>
@@ -100,23 +102,23 @@ export function BetsPanel({ auctionUuid, hidden }: BetsPanelProps) {
                   <small>ИНН {bet.organization_inn || '—'}</small>
                 </div>
                 {bet.is_win ? (
-                  <span className="winner-label"><Crown size={14} /> Победитель</span>
+                  <span className={styles['winner-label']}><Crown size={14} /> Победитель</span>
                 ) : null}
                 {bet.is_rejected ? (
-                  <span className="canceled-label"><Ban size={14} /> Отменена</span>
+                  <span className={styles['canceled-label']}><Ban size={14} /> Отменена</span>
                 ) : null}
               </div>
-              <div className="bet-price">
+              <div className={styles['bet-price']}>
                 <strong>{formatMoney(bet.price_with_vat)}</strong>
                 <span>{formatMoney(bet.price_no_vat)} без НДС</span>
               </div>
-              <div className="bet-place">
+              <div className={styles['bet-place']}>
                 {bet.place === 1 ? <Trophy size={16} /> : null}
                 <strong>{bet.place == null ? '—' : `#${bet.place}`}</strong>
               </div>
               <time>{formatDate(bet.created_at)}</time>
               {bet.cancel_reason ? (
-                <p className="bet-row__reason">{bet.cancel_reason}</p>
+                <p className={styles['bet-row__reason']}>{bet.cancel_reason}</p>
               ) : null}
             </article>
           ))}

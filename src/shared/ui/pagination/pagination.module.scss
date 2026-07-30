@@ -1,0 +1,28 @@
+.pagination {
+  display: flex;
+  gap: 5px;
+}
+
+.pagination button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination .pagination__active {
+  color: white;
+  border-color: var(--forest);
+  background: var(--forest);
+}
