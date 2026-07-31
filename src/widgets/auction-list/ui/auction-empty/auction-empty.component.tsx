@@ -1,6 +1,6 @@
 import { PackageSearch } from 'lucide-react';
 import styles from './auction-empty.module.scss';
-import { classNames } from '@shared/lib/class-names';
+import { classNames } from '@shared/lib';
 import type { AuctionEmptyProps } from './auction-empty.types';
 
 export function AuctionEmpty({ onReset }: AuctionEmptyProps) {

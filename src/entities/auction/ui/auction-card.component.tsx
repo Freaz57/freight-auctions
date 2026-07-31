@@ -11,8 +11,7 @@ import {
   Truck
 } from 'lucide-react';
 import { auctionDetailQueryOptions } from '../api/auction.queries';
-import { formatDate, formatMoney } from '@shared/lib/format';
-import { classNames } from '@shared/lib/class-names';
+import { classNames, formatDate, formatMoney } from '@shared/lib';
 import styles from './auction-card.module.scss';
 import type { AuctionCardProps } from './auction-card.types';
 

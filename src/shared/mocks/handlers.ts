@@ -4,7 +4,7 @@ import type {
   AuctionListRequest,
   SetBetRequest,
   ValidationProblem
-} from '@shared/api/types';
+} from '@shared/api';
 import { auctionBets, auctionDetails, auctionItems } from './database';
 
 const API = '/api/v1';

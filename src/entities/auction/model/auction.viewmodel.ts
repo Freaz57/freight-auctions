@@ -1,4 +1,4 @@
-import type { AuctionListItem } from '@shared/api/types';
+import type { AuctionListItem } from '@shared/api';
 import {
   auctionStatusLabels,
   auctionTypeLabels,

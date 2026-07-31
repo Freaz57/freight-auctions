@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import type { AuctionListRequest } from '@shared/api/types';
+import type { AuctionListRequest } from '@shared/api';
 import { fetchAuction, fetchAuctions, fetchBets } from './auction.api';
 
 export const auctionKeys = {

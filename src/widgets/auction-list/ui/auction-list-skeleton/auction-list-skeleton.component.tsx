@@ -1,4 +1,4 @@
-import { classNames } from '@shared/lib/class-names';
+import { classNames } from '@shared/lib';
 import styles from './auction-list-skeleton.module.scss';
 
 export function AuctionListSkeleton() {

@@ -1,7 +1,7 @@
 import { CircleCheck, CircleX, Info, X } from 'lucide-react';
-import { classNames } from '@shared/lib/class-names';
-import { useUiStore } from '@shared/model/ui-store';
-import type { ToastTone } from '@shared/model/ui.types';
+import { classNames } from '@shared/lib';
+import { useUiStore } from '@shared/model';
+import type { ToastTone } from '@shared/model';
 import styles from './toast-viewport.module.scss';
 
 const icons: Record<ToastTone, typeof CircleCheck> = {

@@ -6,11 +6,11 @@ import {
   auctionTypeLabels,
   cities,
   tradingStatusLabels
-} from '@entities/auction/model/auction-dictionaries';
+} from '@entities/auction';
 import {
   parseAuctionSearch
 } from '../model/auction-search';
-import { classNames } from '@shared/lib/class-names';
+import { classNames } from '@shared/lib';
 import type { AuctionFiltersProps } from './auction-filters.types';
 
 function optionalValue(formData: FormData, name: string) {

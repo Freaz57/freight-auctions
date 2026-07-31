@@ -1,6 +1,6 @@
 import { CircleAlert, RotateCcw } from 'lucide-react';
 import styles from './auction-error.module.scss';
-import { classNames } from '@shared/lib/class-names';
+import { classNames } from '@shared/lib';
 import type { AuctionErrorProps } from './auction-error.types';
 
 export function AuctionError({ message, onRetry }: AuctionErrorProps) {

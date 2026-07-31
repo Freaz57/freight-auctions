@@ -1,4 +1,4 @@
-import type { AuctionListRequest } from '@shared/api/types';
+import type { AuctionListRequest } from '@shared/api';
 import type { AuctionSearch } from './auction-search.types';
 
 function dateBoundary(date: string | undefined, endOfDay = false) {

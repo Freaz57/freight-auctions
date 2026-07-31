@@ -19,15 +19,19 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import styles from './auction-detail-page.module.scss';
-import { auctionDetailQueryOptions } from '@entities/auction/api/auction.queries';
 import {
+  auctionDetailQueryOptions,
   auctionStatusLabels,
   auctionTypeLabels,
   tradingStatusLabels
-} from '@entities/auction/model/auction-dictionaries';
+} from '@entities/auction';
 import { BetsPanel } from '@widgets/bets-panel';
-import { formatDate, formatMoney, joinDefined } from '@shared/lib/format';
-import { classNames } from '@shared/lib/class-names';
+import {
+  classNames,
+  formatDate,
+  formatMoney,
+  joinDefined
+} from '@shared/lib';
 
 export function AuctionDetailPage() {
   const { auctionUuid } = useParams({ from: '/auctions/$auctionUuid' });

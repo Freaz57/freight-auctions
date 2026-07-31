@@ -4,12 +4,12 @@ import {
   createRouter
 } from '@tanstack/react-router';
 import { AppLayout } from '@app/ui/app-layout.component';
-import { parseAuctionSearch } from '@features/filter-auctions/model/auction-search';
-import { AuctionListPage } from '@pages/auction-list/ui/auction-list-page.component';
-import { AuctionDetailPage } from '@pages/auction-detail/ui/auction-detail-page.component';
-import { PlaceBetPage } from '@pages/place-bet/ui/place-bet-page.component';
-import { NotFoundPage } from '@pages/not-found/ui/not-found-page.component';
-import { auctionDetailQueryOptions } from '@entities/auction/api/auction.queries';
+import { parseAuctionSearch } from '@features/filter-auctions';
+import { AuctionListPage } from '@pages/auction-list';
+import { AuctionDetailPage } from '@pages/auction-detail';
+import { PlaceBetPage } from '@pages/place-bet';
+import { NotFoundPage } from '@pages/not-found';
+import { auctionDetailQueryOptions } from '@entities/auction';
 import type { RouterContext } from './router.types';
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({

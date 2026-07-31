@@ -5,12 +5,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { ArrowRight, BadgeRussianRuble, Info } from 'lucide-react';
 import styles from './place-bet-form.module.scss';
-import { ApiError } from '@shared/api/api-client';
-import { formatMoney } from '@shared/lib/format';
-import { classNames } from '@shared/lib/class-names';
-import { useUiStore } from '@shared/model/ui-store';
-import { createBet } from '@entities/auction/api/auction.api';
-import { auctionKeys } from '@entities/auction/api/auction.queries';
+import { ApiError } from '@shared/api';
+import { classNames, formatMoney } from '@shared/lib';
+import { useUiStore } from '@shared/model';
+import { auctionKeys, createBet } from '@entities/auction';
 import {
   createBetSchema
 } from '../model/bet-schema';

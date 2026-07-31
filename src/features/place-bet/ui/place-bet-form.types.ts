@@ -1,4 +1,4 @@
-import type { AuctionDetail } from '@shared/api/types';
+import type { AuctionDetail } from '@shared/api';
 
 export interface PlaceBetFormProps {
   auction: AuctionDetail;

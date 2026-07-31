@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Ban, Crown, EyeOff, History, Trophy, Users } from 'lucide-react';
-import { auctionBetsQueryOptions } from '@entities/auction/api/auction.queries';
-import { formatDate, formatMoney } from '@shared/lib/format';
-import { classNames } from '@shared/lib/class-names';
+import { auctionBetsQueryOptions } from '@entities/auction';
+import { classNames, formatDate, formatMoney } from '@shared/lib';
 import styles from './bets-panel.module.scss';
 import type { BetsPanelProps } from './bets-panel.types';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AuctionListItem } from '@shared/api/types';
+import type { AuctionListItem } from '@shared/api';
 import { mapAuctionToCard } from './auction.viewmodel';
 
 describe('mapAuctionToCard', () => {

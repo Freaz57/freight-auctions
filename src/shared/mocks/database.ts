@@ -2,7 +2,7 @@ import type {
   AuctionDetail,
   AuctionListItem,
   BetItem
-} from '@shared/api/types';
+} from '@shared/api';
 import type { SeedAuction } from './mock.types';
 
 const seeds: SeedAuction[] = [

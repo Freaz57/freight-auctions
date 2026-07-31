@@ -3,25 +3,27 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { SlidersHorizontal, Sparkles } from 'lucide-react';
 import styles from './auction-list-page.module.scss';
-import { auctionListQueryOptions } from '@entities/auction/api/auction.queries';
-import { mapAuctionToCard } from '@entities/auction/model/auction.viewmodel';
 import {
+  AuctionCard,
+  auctionListQueryOptions,
+  mapAuctionToCard
+} from '@entities/auction';
+import {
+  AuctionFilters,
   buildAuctionListRequest,
-  countActiveFilters
-} from '@features/filter-auctions/model/build-auction-request';
-import { parseAuctionSearch } from '@features/filter-auctions/model/auction-search';
-import type { AuctionSearch } from '@features/filter-auctions/model/auction-search.types';
-import { AuctionFilters } from '@features/filter-auctions/ui/auction-filters.component';
-import { AuctionCard } from '@entities/auction/ui/auction-card.component';
+  countActiveFilters,
+  parseAuctionSearch
+} from '@features/filter-auctions';
+import type { AuctionSearch } from '@features/filter-auctions';
 import {
   AuctionEmpty,
   AuctionError,
   AuctionListSkeleton
 } from '@widgets/auction-list';
 import { Pagination } from '@shared/ui';
-import { useUiStore } from '@shared/model/ui-store';
-import { ApiError } from '@shared/api/api-client';
-import { classNames } from '@shared/lib/class-names';
+import { useUiStore } from '@shared/model';
+import { ApiError } from '@shared/api';
+import { classNames } from '@shared/lib';
 
 export function AuctionListPage() {
   const search = useSearch({ from: '/' });

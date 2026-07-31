@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, MapPin, ShieldCheck, Truck } from 'lucide-react';
 import styles from './place-bet-page.module.scss';
-import { auctionDetailQueryOptions } from '@entities/auction/api/auction.queries';
-import { auctionTypeLabels } from '@entities/auction/model/auction-dictionaries';
-import { PlaceBetForm } from '@features/place-bet/ui/place-bet-form.component';
-import { formatDate, formatMoney } from '@shared/lib/format';
-import { classNames } from '@shared/lib/class-names';
+import {
+  auctionDetailQueryOptions,
+  auctionTypeLabels
+} from '@entities/auction';
+import { PlaceBetForm } from '@features/place-bet';
+import { classNames, formatDate, formatMoney } from '@shared/lib';
 
 export function PlaceBetPage() {
   const { auctionUuid } = useParams({ from: '/auctions/$auctionUuid/bet' });

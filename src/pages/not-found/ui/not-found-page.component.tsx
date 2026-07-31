@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, MapPinned } from 'lucide-react';
 import styles from './not-found-page.module.scss';
-import { classNames } from '@shared/lib/class-names';
+import { classNames } from '@shared/lib';
 
 export function NotFoundPage() {
   return (

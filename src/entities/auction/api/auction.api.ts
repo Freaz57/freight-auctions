@@ -1,11 +1,11 @@
-import { apiRequest } from '@shared/api/api-client';
+import { apiRequest } from '@shared/api';
 import type {
   AuctionDetail,
   AuctionListRequest,
   AuctionListResponse,
   BetListResponse,
   SetBetRequest
-} from '@shared/api/types';
+} from '@shared/api';
 
 export function fetchAuctions(body: AuctionListRequest) {
   return apiRequest<AuctionListResponse>('/auctions/list', {
